@@ -1,0 +1,10 @@
+/**
+ * 
+ */
+/**
+ * 
+ */
+module Fist_Hibernet {
+	  requires java.sql;
+	  requires org.hibernate.orm.core;
+}

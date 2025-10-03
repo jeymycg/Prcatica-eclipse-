@@ -1,0 +1,30 @@
+package Fist_Hibernet;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.cfg.Configuration;
+import org.hibernate.session.close;
+
+
+
+public class Main {
+    public static void main(String[] args) {
+        // Crear SessionFactory usando la configuración XML
+        SessionFactory factory = null;
+        Session session = null;
+        try {
+            factory = new Configuration().configure().buildSessionFactory();
+            session = factory.openSession();
+            System.out.println("¡Conexión exitosa con la base de datos!");
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+            if (factory != null) {
+                factory.close();
+            }
+        }
+    }
+}
